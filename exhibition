@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quantum Secrets</title>
+<meta name="claude:search" content="Exhibition">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html,body{height:100%}
+body{margin:0;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,6vmin,56px)}
+.art{width:min(70vw,60vh,480px);aspect-ratio:1;border-radius:50%;display:block;box-shadow:0 0 4vmin 1vmin rgba(255,255,255,.55),0 0 12vmin 4vmin rgba(255,255,255,.25)}
+p{margin:0;font:italic 400 clamp(22px,6vmin,40px) "Cormorant Garamond",Georgia,serif;letter-spacing:.14em;opacity:.45;text-align:center;padding:0 16px}
+#void{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+</style>
+</head>
+<body>
+<img class="art" src="exhibition.png" alt="">
+<p>Quantum Secrets</p>
+<canvas id="void" aria-hidden="true"></canvas>
+<script>
+const c=document.getElementById("void"),x=c.getContext("2d");
+function draw(){
+  const w=c.width=innerWidth,h=c.height=innerHeight,m=Math.hypot(w,h)/2;
+  const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,m);
+  g.addColorStop(0,"#000");g.addColorStop(.55,"#141414");g.addColorStop(1,"#000");
+  x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.strokeStyle=x.fillStyle="#fff";
+  for(let k=0;k<12;k++){ // spiral arms
+    x.globalAlpha=.09;x.beginPath();
+    for(let t=0;t<=1;t+=.04){const r=m*(1-.75*t),a=k*Math.PI/6+2.5*t*t;x.lineTo(w/2+r*Math.cos(a),h/2+r*Math.sin(a))}
+    x.stroke();
+  }
+  for(let k=0;k<w*h/3500;k++){ // stars
+    x.globalAlpha=Math.random()*.8+.1;
+    x.beginPath();x.arc(Math.random()*w,Math.random()*h,Math.random()**3*1.8+.3,0,7);x.fill();
+  }
+}
+addEventListener("resize",draw);draw();
+</script>
+</body>
+</html>
